@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="هوای فعلی شهر شما و پیش‌بینی هفت روز آینده">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <span class="brand-icon" aria-hidden="true">☀️</span>
+      <div>
+        <h1>هوای شهر من</h1>
+      </div>
+    </header>
+
+    <section class="search-panel" aria-label="جستجوی شهر">
+      <form id="search-form" novalidate>
+        <label for="city-input">نام شهر</label>
+        <div class="search-row">
+          <input id="city-input" name="city" type="text" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off" dir="auto" aria-describedby="status">
+          <button id="search-button" type="submit">جستجو</button>
+        </div>
+      </form>
+      <div id="recent-section" class="recent-section" hidden>
+        <h2>شهرهای اخیر</h2>
+        <div id="recent-cities" class="recent-cities"></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="results-section" class="results-section" hidden>
+        <h2>شهر مورد نظر را انتخاب کنید</h2>
+        <ul id="city-results" class="city-results"></ul>
+      </div>
+    </section>
+
+    <section id="weather-section" aria-label="وضعیت هوا" hidden>
+      <div class="weather-toolbar">
+        <p id="data-source"></p>
+        <button id="unit-button" class="secondary-button" type="button">نمایش به فارنهایت</button>
+      </div>
+      <article id="current-card" class="current-card" aria-labelledby="city-name">
+        <div class="current-heading">
+          <div>
+            <p class="eyebrow">هوای فعلی</p>
+            <h2 id="city-name" dir="auto"></h2>
+            <p id="city-region" dir="auto"></p>
+          </div>
+          <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+        </div>
+        <p id="current-temperature" class="current-temperature" dir="ltr"></p>
+        <p id="current-description" class="current-description"></p>
+        <dl class="current-details">
+          <div><dt>دمای احساسی</dt><dd id="apparent-temperature" dir="ltr"></dd></div>
+          <div><dt>رطوبت نسبی</dt><dd id="humidity" dir="ltr"></dd></div>
+          <div><dt>سرعت باد</dt><dd id="wind" dir="ltr"></dd></div>
+        </dl>
+      </article>
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">پیش‌بینی هفت روز آینده</h2>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
